@@ -1,9 +1,21 @@
 body {
   background-color: #f6f6f6;
+  font-size: 14px;
 }
+/* ======================================
+button
+====================================== */
+.Button {
+  padding: 12px 20px;
+  font-weight: bold;
+}
+/* ======================================
+_form
+====================================== */
 .Navbar {
   background-color: #1c1d3b;
   height: 60px;
+  margin-bottom: 24px;
 }
 .Navbar_text {
   color: white;
@@ -13,4 +25,39 @@ body {
 .required::after {
   content: " *";
   color: red;
+}
+/* ======================================
+show
+====================================== */
+.Form_wrapper {
+  margin: 0 158px;
+}
+.Page_title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0px;
+}
+.Page_title h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+.Form_container {
+  background-color: #fff;
+  padding: 24px;
+}
+.table {
+  margin: 0;
+}
+.Form_table {
+  border: 1px solid #dee2e6;
+}
+.Form_table th {
+  padding: 20px 16px;
+  background-color: #f7f9fc;
+  width: 144px;
+}
+.Form_table td {
+  padding: 20px 16px;
 }
