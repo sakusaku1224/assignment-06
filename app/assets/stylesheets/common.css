@@ -1,0 +1,16 @@
+body {
+  background-color: #f6f6f6;
+}
+.Navbar {
+  background-color: #1c1d3b;
+  height: 60px;
+}
+.Navbar_text {
+  color: white;
+  margin: 0;
+  font-weight: bold;
+}
+.required::after {
+  content: " *";
+  color: red;
+}

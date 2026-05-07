@@ -13,11 +13,26 @@
     <link rel="icon" href="/icon.png" type="image/png">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icon.png">
+    <%# CSS %>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "common" %>
     <%= javascript_importmap_tags %>
   </head>
 
   <body>
+    <header>
+      <nav class="navbar Navbar">
+        <div class="container-fluid ">
+          <p class="mx-auto Navbar_text">スケジュール管理アプリ</p>          
+        </div>
+      </nav>
+    </header>
+    <% if flash[:notice] %>
+      <p class="notice"><%= flash[:notice] %></p>
+    <% end %>
     <%= yield %>
+  <%# JS %>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
