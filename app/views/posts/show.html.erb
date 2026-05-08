@@ -1,9 +1,13 @@
 <div class="container">
   <section class="Form_wrapper">
-    <%= link_to "一覧に戻る", :posts %>
+    <%= link_to posts_path do %>
+      <i class="bi bi-arrow-left Button_icon"></i> 一覧に戻る
+    <% end %>
     <div class="Page_title">
       <h3><%= @post.title %></h3>
-      <%= link_to "編集", edit_post_path(@post), class: "btn btn-outline-primary Button"%>
+      <%= link_to edit_post_path(@post), class: "btn btn-outline-primary Button" do%>
+        <i class="bi bi-pencil-fill Button_icon"></i> 編集
+      <% end %>
     </div>
     <div class="card border-light shadow-sm Form_container">
       <table class="table Form_table">

@@ -1,10 +1,10 @@
 <div class="container">
   <div class="Page_title">
     <h3>予定一覧</h3>
-    <i class="bi bi-plus-circle"></i>
-    <%= link_to "新規追加", :new_post, class: "btn btn-primary Button" %>
+    <%= link_to new_post_path, class: "btn btn-primary Button" do %>
+      <i class="bi bi-plus-circle-fill Button_icon"></i>新規追加
+    <% end %>
   </div>
-
   <table class="table Table">
     <thead>
         <tr>
@@ -36,10 +36,42 @@
                 <%= link_to "編集", edit_post_path(post)%>
             </td>
             <td>
-                <%= link_to "削除", post, data: {turbo_method: :delete, turbo_confirm: "本当に削除しますか？"}%>
+                <%= link_to "削除", "#", 
+                  data: {
+                    "bs-toggle": "modal",
+                    "bs-target": "#deleteModal",
+                    "delete-url": post_path(post),
+                    "delete-title": post.title
+                  }%>
             </td>
         </tr>
         <% end %>
     </tbody>
   </table>
+  <%# モーダル %>
+  <div class="modal fade" id="deleteModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">予定の削除</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p id="deleteModalTitle"></p>
+          <p>この操作は取り消すことができません。</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">キャンセル</button>
+          <%= button_to "OK", "", method: :delete, id: "deleteConfirmBtn", class: "btn btn-primary"%>
+        </div>
+      </div>
+  </div>
+</div>
+
+  <footer class="card Footer">
+    <div class="card-body Footer_body">
+      <p class="Footer_count">予定合計 <%= @posts.count %>件</p>
+      <p class="Date_today">本日の日付 <%= @today.to_fs(:date_jp) %></p>
+    </div>
+  </footer>
 </div>
