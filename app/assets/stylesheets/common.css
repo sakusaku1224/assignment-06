@@ -10,6 +10,51 @@ button
   font-weight: bold;
 }
 /* ======================================
+flash
+====================================== */
+.toast-flash {
+  color: white;
+  position: fixed;
+  bottom: 25px;
+  z-index: 10;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 250px;
+  animation: slideInUp 0.5s ease-out;
+  box-shadow: 0px 5px 5px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+.toast-flash.alert-notice {
+  background-color: #333;
+}
+.toast-flash.alert-alert {
+  background-color: #ff4949;
+}
+@keyframes slideInUp {
+  from {
+    transform: translateX(-50%) translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+}
+/* ======================================
+Page_title
+====================================== */
+.Page_title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 18px 0px;
+}
+.Page_title h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+/* ======================================
 _form
 ====================================== */
 .Navbar {
@@ -31,17 +76,6 @@ show
 ====================================== */
 .Form_wrapper {
   margin: 0 158px;
-}
-.Page_title {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin: 18px 0px;
-}
-.Page_title h2 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: bold;
 }
 .Form_container {
   background-color: #fff;

@@ -1,7 +1,9 @@
 <div class="container">
-  <h3>予定一覧</h3>
-  <p><%= link_to "新規追加", :new_post %></p>
-
+  <div class="Page_title">
+    <h3>予定一覧</h3>
+    <i class="bi bi-plus-circle"></i>
+    <%= link_to "新規追加", :new_post, class: "btn btn-primary Button" %>
+  </div>
 
   <table class="table Table">
     <thead>

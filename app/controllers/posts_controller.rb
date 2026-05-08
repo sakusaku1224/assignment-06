@@ -10,14 +10,37 @@ class PostsController < ApplicationController
   def create
     @post = Post.new(params.require(:post).permit(:title, :start_date, :end_date, :all_day, :memo))
     if @post.save
-     flash[:notice] = "スケジュールを保存しました"
-     redirect_to posts_path
+      flash[:notice] = "スケジュールを保存しました"
+      redirect_to posts_path
     else
-     render "new", status: :unprocessable_entity
+      flash.now[:alert] = "スケジュールの登録に失敗しました"
+      render "new", status: :unprocessable_entity
     end
   end
 
   def show
     @post = Post.find(params[:id])
+  end
+
+  def edit
+    @post = Post.find(params[:id])
+  end
+
+  def update
+    @post = Post.find(params[:id])
+    if @post.update(params.require(:post).permit(:title, :start_date, :end_date, :all_day, :memo))
+      flash[:notice] = "スケジュールを更新しました"
+      redirect_to posts_path
+    else
+      flash.now[:alert] = "スケジュールの登録に失敗しました"
+      render "edit", status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @post = Post.find(params[:id])
+    @post.destroy
+    flash[:notice] = "スケジュールを削除しました"
+    redirect_to posts_path
   end
 end
